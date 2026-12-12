@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every real $\\varepsilon$ with $0<\\varepsilon<1$",
+      "id": "error-parameter",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ε < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a positive integer $k_0$ such that for every positive integer $k\\ge k_0$ and every finite simple graph $G$ with $\\chi(G)=k$",
+      "id": "chromatic-threshold",
+      "lean_fragment": "∃ k₀ : ℕ, 0 < k₀ ∧ ∀ k : ℕ, k₀ ≤ k →\n      ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n        G.chromaticNumber = (k : ℕ∞) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $R(G)$ for the least $N$ such that every red–blue edge colouring of the complete graph $K_N$ contains a monochromatic subgraph isomorphic to $G$. Copies are ordinary subgraphs.",
+      "id": "graph-ramsey-number",
+      "lean_fragment": "private noncomputable def erdos87Ramsey {V : Type} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf { n : ℕ | ∀ C : SimpleGraph (Fin n), G.IsContained C ∨ G.IsContained Cᶜ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the complete graph $K_k$ on $k$ vertices, set $R(k)=R(K_k)$.",
+      "id": "clique-ramsey-number",
+      "lean_fragment": "erdos87Ramsey (SimpleGraph.completeGraph (Fin k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R(G)>(1-\\varepsilon)^k R(k)",
+      "id": "strict-exponential-bound",
+      "lean_fragment": "(erdos87Ramsey G : ℝ) >\n          (1 - ε) ^ k * (erdos87Ramsey (SimpleGraph.completeGraph (Fin k)) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5d3f7e4cf1b934bef9e02cdb17b9d67d20f59eb",
+  "reading": {
+    "en": {
+      "contribution": "A proof would give a uniform lower bound for all graphs with sufficiently large chromatic number at every prescribed error in the stated interval. A disproof would exhibit a fixed error in that interval and violating graphs of arbitrarily large chromatic number.",
+      "credit": "Paul Erdős posed the historical exponential bound with an existential error parameter in 1995. The UC San Diego collection gives the universal error on the open unit interval, and Thomas F. Bloom's Erdős Problems index states the large chromatic number version. Ralph J. Faudree and Brendan D. McKay determined the Ramsey number of the pentagonal wheel, refuting Erdős's earlier exact comparison.",
+      "motivation": "Graphs with the same chromatic number can have different diagonal Ramsey numbers. The question asks how far a graph's Ramsey number can fall below that of the clique with the same chromatic number as the number of colours grows.",
+      "statement": "Is it true that for every real $\\varepsilon$ with $0<\\varepsilon<1$ there is a positive integer $k_0$ such that for every positive integer $k\\ge k_0$ and every finite simple graph $G$ with $\\chi(G)=k$, the following inequality holds?\n$$\nR(G)>(1-\\varepsilon)^k R(k)\n$$",
+      "title": "Exponential lower bound for diagonal Ramsey numbers by chromatic number"
+    },
+    "zh": {
+      "contribution": "证明该命题将对区间内任意给定的误差，给出适用于所有色数充分大的图的统一下界。否证该命题则需要区间内一个固定误差，以及色数任意大且违反下界的图。",
+      "credit": "Paul Erdős 在 1995 年原刊提出了只要求存在一个误差参数的指数型下界。UCSD 问题集将误差参数全称量化于开单位区间，Thomas F. Bloom 的 Erdős 问题索引采用色数充分大的表述。Ralph J. Faudree 和 Brendan D. McKay 确定了五边形轮图的 Ramsey 数，由此否证了 Erdős 早先的精确比较猜想。",
+      "motivation": "色数相同的图可以有不同的对角 Ramsey 数。本题问，随着色数增大，图的 Ramsey 数相对于同色数完全图的 Ramsey 数最多会小多少。",
+      "statement": "对每个满足 $0<\\varepsilon<1$ 的实数 $\\varepsilon$，是否存在正整数 $k_0$，使得对每个正整数 $k\\ge k_0$ 以及每个满足 $\\chi(G)=k$ 的有限简单图 $G$，都有\n$$\nR(G)>(1-\\varepsilon)^k R(k)\n$$\n成立？",
+      "title": "按色数比较对角 Ramsey 数的指数型下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194826-F0A2-ExponentialRamseyLowerBoundByChromaticNumber",
+  "review_scope": {
+    "boundary_cases": "Both error endpoints are excluded and the chromatic threshold is inclusive. The positive threshold excludes chromatic number zero. A natural eventual threshold can always be raised to one if necessary.",
+    "correspondence": {
+      "conclusion": "The graph Ramsey number strictly exceeds the diagonal clique Ramsey number multiplied by the kth power of one minus the error.",
+      "correspondence": "The natural threshold unpacks the pinned Formal Conjectures eventual quantifier at the top of the natural numbers. The frozen Ramsey function uses the same diagonal Ramsey minimum for the graph and the clique.",
+      "definitions": "The local Ramsey function gives the least complete host order guaranteeing an ordinary monochromatic copy in two colours. Its value on the complete graph on k vertices gives the diagonal clique Ramsey number.",
+      "hypotheses": "Each real error in the open unit interval has a positive natural threshold, and the bound applies to every finite simple graph whose chromatic number equals any natural number at or above that threshold.",
+      "reviewer": "site-review-EYuC8v_RrPi2lO12LTVN6lXL1Ih4FmTyrCmd4apCDHI",
+      "scope": "The index writes that the error is positive and makes the chromatic number large. UC San Diego gives both strict error bounds and phrases largeness in terms of vertex count. The exponential sentence in Erdős's 1995 Section II, item 15, printed page 179, asks for some error in that interval.",
+      "source_statement": "The frozen statement uses the large chromatic number condition of Erdős Problems 87, first question, and the explicit open unit interval for the universally quantified error in UC San Diego Ramsey Theory problem 12."
+    },
+    "dependencies": "The frozen target imports Mathlib for simple graphs, graph copies, chromatic number, and the ordered number types. The Ramsey function is defined locally. The fixed Formal Conjectures statement and Ramsey definitions serve as comparison evidence.",
+    "domains": "The error and final comparison use the real numbers. The threshold, chromatic index, and Ramsey host order are natural numbers, and the graphs are simple graphs on finite vertex types.",
+    "nonvacuity": "The complete graph on k vertices realises every positive chromatic number k. Finite Ramsey's theorem supplies a host containing a monochromatic clique on as many vertices as the input graph, so there is a candidate host order for the minimum.",
+    "preparer": "site-publication-d5d3f7e4cf1b934bef9e02cdb17b9d67d20f59eb",
+    "reviewer": "site-review-EYuC8v_RrPi2lO12LTVN6lXL1Ih4FmTyrCmd4apCDHI",
+    "source_sha256": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762",
+    "target_digest": "7badbf19b859679c2e03c0a18bd09fdc7d1e74ba8d413ca4c28ccb1e12437281"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős Problems, no. 87, first question, with the parameter range from UC San Diego Ramsey Theory problem 12. Historical source: Erdős, 1995, Section II, item 15, printed p. 179.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the historical bound with an existential error parameter. The UC San Diego collection records the universal parameter on the open unit interval. Thomas F. Bloom's index states the large-chromatic-number formulation.",
+    "revision": "d5d3f7e4cf1b934bef9e02cdb17b9d67d20f59eb",
+    "sha256": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762"
+  },
+  "source_digest": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762",
+  "sources": {
+    "README.md": {
+      "sha256": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A graph on Fin n represents the red edges and its complement the blue edges. -/\nprivate noncomputable def erdos87Ramsey {V : Type} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf { n : ℕ | ∀ C : SimpleGraph (Fin n), G.IsContained C ∨ G.IsContained Cᶜ }\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∃ k₀ : ℕ, 0 < k₀ ∧ ∀ k : ℕ, k₀ ≤ k →\n      ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n        G.chromaticNumber = (k : ℕ∞) →\n        (erdos87Ramsey G : ℝ) >\n          (1 - ε) ^ k * (erdos87Ramsey (SimpleGraph.completeGraph (Fin k)) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "7badbf19b859679c2e03c0a18bd09fdc7d1e74ba8d413ca4c28ccb1e12437281"
+  },
+  "target_id": "proposition"
+}
