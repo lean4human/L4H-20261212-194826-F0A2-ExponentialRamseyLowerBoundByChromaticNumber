@@ -31,8 +31,8 @@
         "locator": "Erdős Problems, no. 87, first question, with the parameter range from UC San Diego Ramsey Theory problem 12. Historical source: Erdős, 1995, Section II, item 15, printed p. 179.",
         "path": "README.md",
         "prior_credit": "Paul Erdős proposed the historical bound with an existential error parameter. The UC San Diego collection records the universal parameter on the open unit interval. Thomas F. Bloom's index states the large-chromatic-number formulation.",
-        "revision": "d1776ba962706908f8fd16da727e6c2ffba07362",
-        "sha256": "f5963fcf5a4f395350c464f65552a7cb97b2dd72eecf77c798edaf31cb81bf4c"
+        "revision": "d5d3f7e4cf1b934bef9e02cdb17b9d67d20f59eb",
+        "sha256": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762"
       },
       "state": "preparing",
       "target_digest": "7badbf19b859679c2e03c0a18bd09fdc7d1e74ba8d413ca4c28ccb1e12437281"
