@@ -1,3 +1,22 @@
+# Exponential lower bound for diagonal Ramsey numbers by chromatic number
+
+## Original statement
+
+Is it true that for every real $\varepsilon$ with $0<\varepsilon<1$ there is a positive integer $k_0$ such that for every positive integer $k\ge k_0$ and every finite simple graph $G$ with $\chi(G)=k$, the following inequality holds?
+$$
+R(G)>(1-\varepsilon)^k R(k)
+$$
+
+## Source or original work
+
+Erdős Problems, no. 87, first question, read in the positive-base range of UC San Diego Ramsey Theory problem 12. Erdős's 1995 printed formulation asks for some parameter in that range.
+
+## Definitions and assumptions
+
+For a finite simple graph $G$, let $\chi(G)$ be its chromatic number. Write $R(G)$ for the least $N$ such that every red–blue edge colouring of the complete graph $K_N$ contains a monochromatic subgraph isomorphic to $G$. Copies are ordinary subgraphs. For the complete graph $K_k$ on $k$ vertices, set $R(k)=R(K_k)$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
