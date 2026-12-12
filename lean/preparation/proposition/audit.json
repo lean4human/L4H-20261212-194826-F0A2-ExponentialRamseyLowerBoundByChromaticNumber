@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guards exclude both zero and one. Admitting error two under the index's literal positivity condition would give equality for arbitrarily large even cliques, where the required comparison is strict.",
+      "clause": "error-parameter",
+      "conclusion": "The inequality must hold for each admissible error with a threshold that may depend on that error.",
+      "definitions": "The two strict comparisons restrict the universally quantified error to the open unit interval.",
+      "dependencies": "The two guards use the real order, and the base uses real subtraction. The explicit interval agrees with the pinned Formal Conjectures first question.",
+      "hypotheses": "The two error bounds ensure that one minus the error is positive and strictly below one.",
+      "nonvacuity": "One half satisfies both guards, and the guards also admit positive errors arbitrarily close to zero.",
+      "quantifiers": "The Lean target universally quantifies over each real error before choosing the chromatic threshold for that error.",
+      "scope_and_credit": "UC San Diego problem 12 specifies the universal open interval. The current index states positivity alone. Erdős's printed exponential proposal requires some error in the interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index equal to the threshold is included. Raising a natural threshold to at least one preserves eventual truth and excludes the zero chromatic number case.",
+      "clause": "chromatic-threshold",
+      "conclusion": "The inequality is uniform across every graph of each qualifying chromatic number, whatever its vertex count.",
+      "definitions": "The finite vertex type fixes the graph domain, and the equality with the extended natural cast of k identifies the exact chromatic number.",
+      "dependencies": "On the natural numbers an eventual predicate at the top filter holds exactly when it holds at and above a natural threshold, as in the frozen target.",
+      "hypotheses": "A graph enters the conclusion precisely when its chromatic number equals the index and that index meets the threshold.",
+      "nonvacuity": "Complete graphs realise every positive chromatic number, and each finite graph can be relabelled on a finite initial segment of the natural numbers.",
+      "quantifiers": "For a fixed admissible error the target chooses a positive natural threshold before quantifying over all indices at or above it and all finite simple graphs.",
+      "scope_and_credit": "Bloom's first question makes chromatic number sufficiently large. The UC San Diego problem names vertex count, and the 1995 printed item uses n to denote chromatic number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host with fewer vertices than the input graph cannot contain an injective copy. This excludes zero host order for inputs of positive chromatic number.",
+      "clause": "graph-ramsey-number",
+      "conclusion": "The infimum over the nonempty set of valid natural host orders is its minimum, giving the diagonal two-colour Ramsey number of the input graph.",
+      "definitions": "A red graph and its complement represent the two colour classes. Mathlib containment is the existence of an injective graph homomorphism, which gives an ordinary subgraph copy.",
+      "dependencies": "The pinned Mathlib copy definition and natural infimum supply the semantics. The pinned Formal Conjectures diagonal graph Ramsey definition expands to the same minimum.",
+      "hypotheses": "The input graph has a finite vertex type and each candidate host has exactly the stated number of vertices.",
+      "nonvacuity": "Finite clique Ramsey's theorem supplies a monochromatic clique on as many vertices as the input graph. Every graph of that order embeds as an ordinary subgraph of this clique.",
+      "quantifiers": "For a fixed finite graph and a candidate host order the helper tests every simple graph of red edges on that host.",
+      "scope_and_credit": "The UC San Diego definition counts ordinary monochromatic subgraphs, and Erdős's printed graph term uses the diagonal pair with the same graph in both colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the clique Ramsey number is one. At every positive index it is at least the number of vertices of the clique.",
+      "clause": "clique-ramsey-number",
+      "conclusion": "The resulting host order is the clique Ramsey number used on the right side of the strict inequality.",
+      "definitions": "The complete simple graph on the finite type with k elements realises the clique on k vertices.",
+      "dependencies": "The pinned upstream diagonal clique definition applies the same red and blue Ramsey test with the comparison clique in both colours, just as the frozen expression does.",
+      "hypotheses": "The positive chromatic threshold ensures that the comparison clique has at least one vertex.",
+      "nonvacuity": "The two-colour finite clique Ramsey theorem supplies a finite qualifying host for every comparison clique.",
+      "quantifiers": "For every qualifying chromatic index the same graph Ramsey minimum is applied to the complete graph on exactly that many vertices.",
+      "scope_and_credit": "The index's clique Ramsey term agrees with the diagonal notation introduced before the UC San Diego question and with Erdős's printed comparison to the corresponding complete graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive index the factor is strictly below one. The pentagonal wheel at chromatic number four refuted the historical exact clique comparison and leaves the modern eventual question open.",
+      "clause": "strict-exponential-bound",
+      "conclusion": "The graph Ramsey number must strictly exceed the product of the exponential factor and the clique Ramsey number.",
+      "definitions": "The final Lean comparison coerces both natural Ramsey numbers to the reals and uses the natural chromatic index as the exponent of one minus the real error.",
+      "dependencies": "The comparison uses real multiplication, natural exponentiation, the natural-to-real coercion, and the two Ramsey values computed by the same minimum.",
+      "hypotheses": "The open interval makes the factor positive, and equality of the graph's chromatic number with the index identifies the exponent and the comparison clique.",
+      "nonvacuity": "For the clique of a qualifying index, both Ramsey numbers coincide and are positive, so the strict inequality holds because the exponential factor is below one.",
+      "quantifiers": "The strict inequality is asserted for every admissible error and every qualifying graph after the corresponding chromatic threshold is chosen.",
+      "scope_and_credit": "Bloom's first question uses the exponential bound and his second question asks for a constant factor. Erdős's 1995 exponential proposal uses the same factor with an existential error.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9dbb30ec216531c3b8cf0015c126850689ceaaa5a9a27b95c4229d6c66f816a6",
+  "repository": "lean4human/L4H-20261212-194826-F0A2-ExponentialRamseyLowerBoundByChromaticNumber",
+  "reviewer_operation": "site-review-EYuC8v_RrPi2lO12LTVN6lXL1Ih4FmTyrCmd4apCDHI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős Problems 87 first asks about positive errors with the chromatic number k sufficiently large. UC San Diego problem 12 explicitly asks about every fixed error strictly between zero and one and names the vertex count n as the large parameter. Since vertex count is at least chromatic number, a vertex threshold uniform across k gives a chromatic threshold. Conversely, a chromatic threshold leaves finitely many smaller chromatic numbers. For those, the graph Ramsey number is at least the vertex count, so a vertex threshold above all their clique Ramsey numbers handles them uniformly. A vertex threshold allowed to depend on k follows directly from that same size bound. Erdős's 1995 exponential sentence in Section II, item 15 on printed page 179 asks for some error in the open unit interval, uses n for chromatic number, and gives no explicit threshold. A bound at one error implies the bound at larger errors in the interval by monotonicity, and smaller errors require further control. The frozen English, Chinese, and Lean statements agree on the large chromatic number formulation restricted to positive bases. The anchored clauses cover the error, threshold and graph class, graph Ramsey minimum, clique comparison value, and strict exponential inequality in the first question. The textual evidence is available in the current index, UC San Diego problem box, and printed journal scan. https://www.erdosproblems.com/87#content https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/RGLowerBoundByChromaticNumber1.html https://revistas.usp.br/resenhasimeusp/article/download/74798/78366#page=15",
+  "source_digest": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762",
+  "target_id": "proposition"
+}

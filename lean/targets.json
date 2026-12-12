@@ -24,6 +24,30 @@
           "value": "衡量色数充分大时，有限图相对于同色数完全图的 Ramsey 数，是否至多损失一个指数衰减率任意小的因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Both error endpoints are excluded and the chromatic threshold is inclusive. The positive threshold excludes chromatic number zero. A natural eventual threshold can always be raised to one if necessary.",
+        "correspondence": {
+          "conclusion": "The graph Ramsey number strictly exceeds the diagonal clique Ramsey number multiplied by the kth power of one minus the error.",
+          "correspondence": "The natural threshold unpacks the pinned Formal Conjectures eventual quantifier at the top of the natural numbers. The frozen Ramsey function uses the same diagonal Ramsey minimum for the graph and the clique.",
+          "definitions": "The local Ramsey function gives the least complete host order guaranteeing an ordinary monochromatic copy in two colours. Its value on the complete graph on k vertices gives the diagonal clique Ramsey number.",
+          "hypotheses": "Each real error in the open unit interval has a positive natural threshold, and the bound applies to every finite simple graph whose chromatic number equals any natural number at or above that threshold.",
+          "reviewer": "site-review-EYuC8v_RrPi2lO12LTVN6lXL1Ih4FmTyrCmd4apCDHI",
+          "scope": "The index writes that the error is positive and makes the chromatic number large. UC San Diego gives both strict error bounds and phrases largeness in terms of vertex count. The exponential sentence in Erdős's 1995 Section II, item 15, printed page 179, asks for some error in that interval.",
+          "source_statement": "The frozen statement uses the large chromatic number condition of Erdős Problems 87, first question, and the explicit open unit interval for the universally quantified error in UC San Diego Ramsey Theory problem 12."
+        },
+        "dependencies": "The frozen target imports Mathlib for simple graphs, graph copies, chromatic number, and the ordered number types. The Ramsey function is defined locally. The fixed Formal Conjectures statement and Ramsey definitions serve as comparison evidence.",
+        "domains": "The error and final comparison use the real numbers. The threshold, chromatic index, and Ramsey host order are natural numbers, and the graphs are simple graphs on finite vertex types.",
+        "evidence": {
+          "audit_sha256": "46ef228e945fdb8bafeebc60bb54b7e9fa586feef72bda24d904b4877f04d9b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9dbb30ec216531c3b8cf0015c126850689ceaaa5a9a27b95c4229d6c66f816a6"
+        },
+        "nonvacuity": "The complete graph on k vertices realises every positive chromatic number k. Finite Ramsey's theorem supplies a host containing a monochromatic clique on as many vertices as the input graph, so there is a candidate host order for the minimum.",
+        "preparer": "site-publication-d5d3f7e4cf1b934bef9e02cdb17b9d67d20f59eb",
+        "reviewer": "site-review-EYuC8v_RrPi2lO12LTVN6lXL1Ih4FmTyrCmd4apCDHI",
+        "source_sha256": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762",
+        "target_digest": "7badbf19b859679c2e03c0a18bd09fdc7d1e74ba8d413ca4c28ccb1e12437281"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "d5d3f7e4cf1b934bef9e02cdb17b9d67d20f59eb",
         "sha256": "e86e541f26e17c19a82e1b4671a358558ac4a1e81f2d7b102f4dfc1ac61e7762"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7badbf19b859679c2e03c0a18bd09fdc7d1e74ba8d413ca4c28ccb1e12437281"
     }
   }
